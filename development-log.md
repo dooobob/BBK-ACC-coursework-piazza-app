@@ -15,3 +15,16 @@
 - Check weather what I understood about the course work is correct.
 - Understanding permitted AI declaration.
 - Check the definitions of terms I don't understand in the document.
+
+## 2nd. 13.12 18:40
+
+- Implemented all required endpoints
+- Removed unimplemented services, schemas, models files
+- Created expected endpoints in each routers.
+- Created a Github repository for the course work and initialized with the project.
+- Created README.md with dependencies, expcted endpoints.
+
+### AI Assistance
+
+- Transporting ideas and expressions from Node.js, Express Framework to Python, FastAPI
+- Analyse errors
