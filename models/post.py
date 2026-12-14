@@ -19,6 +19,7 @@ class Post(Base):
 
     creator = relationship("User")
     comments = relationship("PostComment", back_populates="post")
+    reactions = relationship("PostReaction")
 
     @property
     def status(self) -> str:

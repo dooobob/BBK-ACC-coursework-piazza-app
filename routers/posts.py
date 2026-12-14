@@ -18,7 +18,7 @@ STATUS = ["Live", "Expired"]
 REACTIONS = {"like": 1, "dislike": -1}
 
 
-@router.post("", response_model=posts_schemas.CreatedPostResponse, status_code=201)
+@router.post("", response_model=posts_schemas.CreatePostResponse, status_code=201)
 def create_post(
     post: posts_schemas.CreatePost,
     request_user: models.User = Depends(security_service.get_current_user),
@@ -44,7 +44,7 @@ def create_post(
     return post_data
 
 
-@router.get("", response_model=list[posts_schemas.PostListResponse])
+@router.get("", response_model=list[posts_schemas.PostResponse])
 def get_posts(
     request_user: models.User = Depends(security_service.get_current_user),
     topic: str | None = Query(default=None),
@@ -105,8 +105,8 @@ def post_react(
     former_reaction = (
         db.query(models.PostReaction)
         .filter(
-            models.PostReaction.post_id == post_id
-            and models.PostReaction.react_user_id == request_user.id
+            models.PostReaction.post_id == post_id,
+            models.PostReaction.react_user_id == request_user.id,
         )
         .first()
     )

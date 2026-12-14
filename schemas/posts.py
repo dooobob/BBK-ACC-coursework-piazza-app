@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import Literal
 
-from pydantic import AliasPath, BaseModel, ConfigDict, Field
+from pydantic import AliasPath, BaseModel, ConfigDict, Field, computed_field
 
 TOPICS = Literal["Politics", "Health", "Sport", "Tech"]
 REACTIONS = Literal["like", "dislike"]
@@ -36,6 +36,12 @@ class CommentPostResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
 
+class ReactionResponse(BaseModel):
+    value: int
+
+    model_config = ConfigDict(from_attributes=True)
+
+
 class PostResponse(BaseModel):
     id: int
     title: str
@@ -48,24 +54,22 @@ class PostResponse(BaseModel):
     status: str
     comments: list[CommentPostResponse]
 
-    model_config = ConfigDict(from_attributes=True)
-
-
-class PostListResponse(BaseModel):
-    id: int
-    title: str
-    body: str
-    topics: list[TOPICS]
-    create_user_id: int
-    create_username: str = Field(validation_alias=AliasPath("creator", "username"))
-    created_at: datetime
-    expires_at: datetime
-    status: str
+    reactions: list[ReactionResponse] = Field(exclude=True)
 
     model_config = ConfigDict(from_attributes=True)
 
+    @computed_field
+    @property
+    def like(self) -> int:
+        return sum(1 for reaction in self.reactions if reaction.value == 1)
 
-class CreatedPostResponse(BaseModel):
+    @computed_field
+    @property
+    def dislike(self) -> int:
+        return sum(1 for reaction in self.reactions if reaction.value == -1)
+
+
+class CreatePostResponse(BaseModel):
     id: int
     title: str
     body: str
