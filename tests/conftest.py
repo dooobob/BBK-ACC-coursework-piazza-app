@@ -3,6 +3,7 @@ import os
 # Set a test-only secret before importing application/security.
 os.environ["JWT_SECRET"] = "test-only-secret-not-for-deployment-123456789"
 
+
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
@@ -32,3 +33,25 @@ def client(tmp_path):
     finally:
         app.dependency_overrides.clear()
         engine.dispose()
+
+
+@pytest.fixture
+def create_client(tmp_path):
+    def _create_client():
+        engine = create_engine(
+            f"sqlite:///{tmp_path / 'app-test.db'}",
+            connect_args={"check_same_thread": False},
+        )
+
+        sessions = sessionmaker(bind=engine)
+        app = create_app(engine)
+
+        def override_db():
+            with sessions() as session:
+                yield session
+
+        app.dependency_overrides[get_db] = override_db
+
+        return TestClient(app), engine
+
+    return _create_client

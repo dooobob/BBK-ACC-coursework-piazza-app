@@ -28,3 +28,14 @@
 
 - Transporting ideas and expressions from Node.js, Express Framework to Python, FastAPI
 - Analyse errors
+
+## 3rd. 16.12 19:00
+
+- Implemented all automate test code
+- Add pytest-freezer in requirements for automate testing
+- Include reactions, comments in retrieving posts response
+- Debug db queries
+
+### AI Assistance
+
+- Summarise test requirements from instruction

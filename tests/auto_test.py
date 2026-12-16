@@ -4,62 +4,62 @@ import pytest
 
 ACCESS_TOKEN_EXPIRE_MINUTES = 30
 POST_EXPIRE_MINUTES = 30
-Olga_userdata = {"username": "Olga", "email": "Olga@bbk.ac.uk", "password": "Olga1234"}
-Nick_userdata = {"username": "Nick", "email": "Nick@bbk.ac.uk", "password": "Nick1234"}
-Mary_userdata = {"username": "Mary", "email": "Mary@bbk.ac.uk", "password": "Mary1234"}
-Nestor_userdata = {
-    "username": "Nestor",
-    "email": "Nestor@bbk.ac.uk",
-    "password": "Nestor1234",
+olga_userdata = {"username": "olga", "email": "olga@bbk.ac.uk", "password": "olga1234"}
+nick_userdata = {"username": "nick", "email": "nick@bbk.ac.uk", "password": "nick1234"}
+mary_userdata = {"username": "mary", "email": "mary@bbk.ac.uk", "password": "mary1234"}
+nestor_userdata = {
+    "username": "nestor",
+    "email": "nestor@bbk.ac.uk",
+    "password": "nestor1234",
 }
 
 
 @pytest.fixture
 def registered_users(client):
-    Olga_registered = client.post(
+    olga_registered = client.post(
         "/auth/register",
-        json=Olga_userdata,
+        json=olga_userdata,
     )
-    Nick_registered = client.post(
+    nick_registered = client.post(
         "/auth/register",
-        json=Nick_userdata,
+        json=nick_userdata,
     )
-    Mary_registered = client.post(
+    mary_registered = client.post(
         "/auth/register",
-        json=Mary_userdata,
+        json=mary_userdata,
     )
-    Nestor_registered = client.post(
+    nestor_registered = client.post(
         "/auth/register",
-        json=Nestor_userdata,
+        json=nestor_userdata,
     )
 
     return {
-        "Olga": Olga_registered,
-        "Nick": Nick_registered,
-        "Mary": Mary_registered,
-        "Nestor": Nestor_registered,
+        "olga": olga_registered,
+        "nick": nick_registered,
+        "mary": mary_registered,
+        "nestor": nestor_registered,
     }
 
 
 @pytest.fixture
 def tokens(client, registered_users):
-    Olga_login = client.post("/auth/login", json=Olga_userdata)
-    Olga_token = Olga_login.json()["access_token"]
+    olga_login = client.post("/auth/login", json=olga_userdata)
+    olga_token = olga_login.json()["access_token"]
 
-    Nick_login = client.post("/auth/login", json=Nick_userdata)
-    Nick_token = Nick_login.json()["access_token"]
+    nick_login = client.post("/auth/login", json=nick_userdata)
+    nick_token = nick_login.json()["access_token"]
 
-    Mary_login = client.post("/auth/login", json=Mary_userdata)
-    Mary_token = Mary_login.json()["access_token"]
+    mary_login = client.post("/auth/login", json=mary_userdata)
+    mary_token = mary_login.json()["access_token"]
 
-    Nestor_login = client.post("/auth/login", json=Nestor_userdata)
-    Nestor_token = Nestor_login.json()["access_token"]
+    nestor_login = client.post("/auth/login", json=nestor_userdata)
+    nestor_token = nestor_login.json()["access_token"]
 
     return {
-        "Olga": Olga_token,
-        "Nick": Nick_token,
-        "Mary": Mary_token,
-        "Nestor": Nestor_token,
+        "olga": olga_token,
+        "nick": nick_token,
+        "mary": mary_token,
+        "nestor": nestor_token,
     }
 
 
@@ -118,102 +118,102 @@ def add_comment(client):
     return _add_comment
 
 
-# Olga, Nick, Mary and Nestor register successfully
-def test_TC01(client, registered_users):
-    assert registered_users["Olga"].status_code == 201
-    assert registered_users["Nick"].status_code == 201
-    assert registered_users["Mary"].status_code == 201
-    assert registered_users["Nestor"].status_code == 201
+# olga, nick, mary and nestor register successfully
+def test_TC01(registered_users):
+    assert registered_users["olga"].status_code == 201
+    assert registered_users["nick"].status_code == 201
+    assert registered_users["mary"].status_code == 201
+    assert registered_users["nestor"].status_code == 201
 
-    assert set(registered_users["Olga"].json()) == {"id", "username", "email"}
-    assert set(registered_users["Nick"].json()) == {"id", "username", "email"}
-    assert set(registered_users["Mary"].json()) == {"id", "username", "email"}
-    assert set(registered_users["Nestor"].json()) == {"id", "username", "email"}
+    assert set(registered_users["olga"].json()) == {"id", "username", "email"}
+    assert set(registered_users["nick"].json()) == {"id", "username", "email"}
+    assert set(registered_users["mary"].json()) == {"id", "username", "email"}
+    assert set(registered_users["nestor"].json()) == {"id", "username", "email"}
 
 
 # All four users log in and receive tokens
 def test_TC02(client, registered_users):
-    Olga_login = client.post("/auth/login", json=Olga_userdata)
-    Olga_token = Olga_login.json()["access_token"]
+    olga_login = client.post("/auth/login", json=olga_userdata)
+    olga_token = olga_login.json()["access_token"]
 
-    Nick_login = client.post("/auth/login", json=Nick_userdata)
-    Nick_token = Nick_login.json()["access_token"]
+    nick_login = client.post("/auth/login", json=nick_userdata)
+    nick_token = nick_login.json()["access_token"]
 
-    Mary_login = client.post("/auth/login", json=Mary_userdata)
-    Mary_token = Mary_login.json()["access_token"]
+    mary_login = client.post("/auth/login", json=mary_userdata)
+    mary_token = mary_login.json()["access_token"]
 
-    Nestor_login = client.post("/auth/login", json=Nestor_userdata)
-    Nestor_token = Nestor_login.json()["access_token"]
+    nestor_login = client.post("/auth/login", json=nestor_userdata)
+    nestor_token = nestor_login.json()["access_token"]
 
-    assert Olga_login.status_code == 200
-    assert Olga_token is not None
-    assert Nick_login.status_code == 200
-    assert Nick_token is not None
-    assert Mary_login.status_code == 200
-    assert Mary_token is not None
-    assert Nestor_login.status_code == 200
-    assert Nestor_token is not None
+    assert olga_login.status_code == 200
+    assert olga_token is not None
+    assert nick_login.status_code == 200
+    assert nick_token is not None
+    assert mary_login.status_code == 200
+    assert mary_token is not None
+    assert nestor_login.status_code == 200
+    assert nestor_token is not None
 
 
-# Olga’s request without a token is rejected
-def test_TC03(client, tokens, create_post):
-    assert tokens["Olga"] is not None
+# olga’s request without a token is rejected
+def test_TC03(client, tokens):
+    assert tokens["olga"] is not None
 
-    Olga_create_post = client.post(
+    olga_create_post = client.post(
         "/posts",
         json={
-            "title": "Olga's 1st post",
-            "body": "Olga's 1st post content",
+            "title": "olga's 1st post",
+            "body": "olga's 1st post content",
             "topics": ["Tech"],
         },
     )
-    assert Olga_create_post.status_code == 401
-    assert Olga_create_post.json() == {"detail": "Not authenticated"}
+    assert olga_create_post.status_code == 401
+    assert olga_create_post.json() == {"detail": "Not authenticated"}
 
 
-# Olga creates a Tech post with an expiry timestamp
+# olga creates a Tech post with an expiry timestamp
 def test_TC04(tokens, create_post):
-    assert tokens["Olga"] is not None
+    assert tokens["olga"] is not None
 
     created_post = create_post(
         {
-            "title": "Olga's 1st post",
-            "body": "Olga's 1st post content",
+            "title": "olga's 1st post",
+            "body": "olga's 1st post content",
             "topics": ["Tech"],
         },
-        tokens["Olga"],
+        tokens["olga"],
     )
     assert created_post.status_code == 201
     assert created_post.json()["expires_at"] is not None
 
 
-# Nick creates another Tech post
+# nick creates another Tech post
 def test_TC05(tokens, create_post):
-    assert tokens["Nick"] is not None
+    assert tokens["nick"] is not None
 
     created_post = create_post(
         {
-            "title": "Nick's 1st post",
-            "body": "Nick's 1st post content",
+            "title": "nick's 1st post",
+            "body": "nick's 1st post content",
             "topics": ["Tech"],
         },
-        tokens["Nick"],
+        tokens["nick"],
     )
     assert created_post.status_code == 201
     assert created_post.json()["expires_at"] is not None
 
 
-# Mary creates another Tech post
+# mary creates another Tech post
 def test_TC06(tokens, create_post):
-    assert tokens["Mary"] is not None
+    assert tokens["mary"] is not None
 
     created_post = create_post(
         {
-            "title": "Mary's 1st post",
-            "body": "Mary's 1st post content",
+            "title": "mary's 1st post",
+            "body": "mary's 1st post content",
             "topics": ["Tech"],
         },
-        tokens["Mary"],
+        tokens["mary"],
     )
     assert created_post.status_code == 201
     assert created_post.json()["expires_at"] is not None
@@ -221,7 +221,7 @@ def test_TC06(tokens, create_post):
 
 def test_TC07_TO_TC13(client, tokens, create_post, react_post, get_post, add_comment):
     # TC07: Tech browsing returns three posts with no initial reactions or comments
-    creators = ["Olga", "Nick", "Mary"]
+    creators = ["olga", "nick", "mary"]
     for creator in creators:
         created_post = create_post(
             {
@@ -233,7 +233,7 @@ def test_TC07_TO_TC13(client, tokens, create_post, react_post, get_post, add_com
         )
 
     posts_response = client.get(
-        "/posts?topic=Tech", headers={"Authorization": f"Bearer {tokens['Olga']}"}
+        "/posts?topic=Tech", headers={"Authorization": f"Bearer {tokens['olga']}"}
     )
     posts = posts_response.json()
     assert len(posts) == 3
@@ -242,126 +242,126 @@ def test_TC07_TO_TC13(client, tokens, create_post, react_post, get_post, add_com
         assert posts[i]["dislike"] == 0
         assert posts[i]["comments"] == []
 
-    # TC08:  Nick and Olga like Mary’s post
-    Mary_post = {}
-    Nick_post = {}
+    # TC08:  nick and olga like mary’s post
+    mary_post = {}
+    nick_post = {}
     for i in range(len(posts)):
-        if posts[i]["create_username"] == "Mary":
-            Mary_post = posts[i]
-        elif posts[i]["create_username"] == "Nick":
-            Nick_post = posts[i]
+        if posts[i]["create_username"] == "mary":
+            mary_post = posts[i]
+        elif posts[i]["create_username"] == "nick":
+            nick_post = posts[i]
 
-    Nick_react = react_post(Mary_post["id"], "like", tokens["Nick"])
-    assert Nick_react.status_code == 200
-    assert Nick_react.json()["post_id"] == Mary_post["id"]
-    assert Nick_react.json()["like"] == 1
-    assert Nick_react.json()["dislike"] == 0
+    nick_react = react_post(mary_post["id"], "like", tokens["nick"])
+    assert nick_react.status_code == 200
+    assert nick_react.json()["post_id"] == mary_post["id"]
+    assert nick_react.json()["like"] == 1
+    assert nick_react.json()["dislike"] == 0
 
-    Olga_react = react_post(Mary_post["id"], "like", tokens["Olga"])
-    assert Olga_react.status_code == 200
-    assert Olga_react.json()["post_id"] == Mary_post["id"]
-    assert Olga_react.json()["like"] == 2
-    assert Olga_react.json()["dislike"] == 0
+    olga_react = react_post(mary_post["id"], "like", tokens["olga"])
+    assert olga_react.status_code == 200
+    assert olga_react.json()["post_id"] == mary_post["id"]
+    assert olga_react.json()["like"] == 2
+    assert olga_react.json()["dislike"] == 0
 
-    # TC09: Nestor likes Nick’s post and dislikes Mary’s post
-    Nestor_like_Nick = react_post(Nick_post["id"], "like", tokens["Nestor"])
-    assert Nestor_like_Nick.status_code == 200
-    assert Nestor_like_Nick.json()["post_id"] == Nick_post["id"]
-    assert Nestor_like_Nick.json()["like"] == 1
-    assert Nestor_like_Nick.json()["dislike"] == 0
+    # TC09: nestor likes nick’s post and dislikes mary’s post
+    nestor_like_nick = react_post(nick_post["id"], "like", tokens["nestor"])
+    assert nestor_like_nick.status_code == 200
+    assert nestor_like_nick.json()["post_id"] == nick_post["id"]
+    assert nestor_like_nick.json()["like"] == 1
+    assert nestor_like_nick.json()["dislike"] == 0
 
-    Nestor_dislike_Mary = react_post(Mary_post["id"], "dislike", tokens["Nestor"])
-    assert Nestor_dislike_Mary.status_code == 200
-    assert Nestor_dislike_Mary.json()["post_id"] == Mary_post["id"]
-    assert Nestor_dislike_Mary.json()["like"] == 2
-    assert Nestor_dislike_Mary.json()["dislike"] == 1
+    nestor_dislike_mary = react_post(mary_post["id"], "dislike", tokens["nestor"])
+    assert nestor_dislike_mary.status_code == 200
+    assert nestor_dislike_mary.json()["post_id"] == mary_post["id"]
+    assert nestor_dislike_mary.json()["like"] == 2
+    assert nestor_dislike_mary.json()["dislike"] == 1
 
-    # TC10: Counts show Mary with two likes and one dislike, and Nick with one like
-    Mary_post_response = get_post(Mary_post["id"], tokens["Mary"])
-    assert Mary_post_response.status_code == 200
-    assert Mary_post_response.json()["id"] == Mary_post["id"]
-    assert Mary_post_response.json()["like"] == 2
-    assert Mary_post_response.json()["dislike"] == 1
+    # TC10: Counts show mary with two likes and one dislike, and nick with one like
+    mary_post_response = get_post(mary_post["id"], tokens["mary"])
+    assert mary_post_response.status_code == 200
+    assert mary_post_response.json()["id"] == mary_post["id"]
+    assert mary_post_response.json()["like"] == 2
+    assert mary_post_response.json()["dislike"] == 1
 
-    Nick_post_response = get_post(Nick_post["id"], tokens["Nick"])
-    assert Nick_post_response.status_code == 200
-    assert Nick_post_response.json()["id"] == Nick_post["id"]
-    assert Nick_post_response.json()["like"] == 1
-    assert Nick_post_response.json()["dislike"] == 0
+    nick_post_response = get_post(nick_post["id"], tokens["nick"])
+    assert nick_post_response.status_code == 200
+    assert nick_post_response.json()["id"] == nick_post["id"]
+    assert nick_post_response.json()["like"] == 1
+    assert nick_post_response.json()["dislike"] == 0
 
-    # TC11: Mary’s attempt to like her own post is rejected
-    Mary_react_on_her_post = react_post(Mary_post["id"], "like", tokens["Mary"])
-    assert Mary_react_on_her_post.status_code == 403
-    assert Mary_react_on_her_post.json()["detail"] == "Not authorized"
+    # TC11: mary’s attempt to like her own post is rejected
+    mary_react_on_her_post = react_post(mary_post["id"], "like", tokens["mary"])
+    assert mary_react_on_her_post.status_code == 403
+    assert mary_react_on_her_post.json()["detail"] == "Not authorized"
 
-    # TC12: Nick and Olga each add at least two comments to Mary’s post
+    # TC12: nick and olga each add at least two comments to mary’s post
     for i in range(3):
-        Nick_comment_to_Mary_post = add_comment(
-            Mary_post["id"], "Nick's new comment " + str(i + 1), tokens["Nick"]
+        nick_comment_to_mary_post = add_comment(
+            mary_post["id"], "nick's new comment " + str(i + 1), tokens["nick"]
         )
-        assert Nick_comment_to_Mary_post.status_code == 201
-        assert Nick_comment_to_Mary_post.json()["post_id"] == Mary_post["id"]
-        assert Nick_comment_to_Mary_post.json()["create_username"] == "Nick"
+        assert nick_comment_to_mary_post.status_code == 201
+        assert nick_comment_to_mary_post.json()["post_id"] == mary_post["id"]
+        assert nick_comment_to_mary_post.json()["create_username"] == "nick"
 
     for i in range(2):
-        Olga_comment_to_Mary_post = add_comment(
-            Mary_post["id"], "Olga's new comment " + str(i + 1), tokens["Olga"]
+        olga_comment_to_mary_post = add_comment(
+            mary_post["id"], "olga's new comment " + str(i + 1), tokens["olga"]
         )
-        assert Olga_comment_to_Mary_post.status_code == 201
-        assert Olga_comment_to_Mary_post.json()["post_id"] == Mary_post["id"]
-        assert Olga_comment_to_Mary_post.json()["create_username"] == "Olga"
+        assert olga_comment_to_mary_post.status_code == 201
+        assert olga_comment_to_mary_post.json()["post_id"] == mary_post["id"]
+        assert olga_comment_to_mary_post.json()["create_username"] == "olga"
 
     # TC13: Browsing returns the correct reaction counts and comments
-    Mary_post_final = get_post(Mary_post["id"], tokens["Mary"])
-    assert Mary_post_final.status_code == 200
-    assert Mary_post_final.json()["id"] == Mary_post["id"]
-    assert Mary_post_final.json()["like"] == 2
-    assert Mary_post_final.json()["dislike"] == 1
-    assert len(Mary_post_final.json()["comments"]) == 5
+    mary_post_final = get_post(mary_post["id"], tokens["mary"])
+    assert mary_post_final.status_code == 200
+    assert mary_post_final.json()["id"] == mary_post["id"]
+    assert mary_post_final.json()["like"] == 2
+    assert mary_post_final.json()["dislike"] == 1
+    assert len(mary_post_final.json()["comments"]) == 5
 
 
 def test_TC14_TO_TC18(
     client, tokens, create_post, add_comment, react_post, get_post, freezer
 ):
-    # TC14: Nestor creates a Health post
-    Nestor_created_post = create_post(
+    # TC14: nestor creates a Health post
+    nestor_created_post = create_post(
         {
-            "title": "Nestor's 1st post",
-            "body": "Nestor's 1st post content",
+            "title": "nestor's 1st post",
+            "body": "nestor's 1st post content",
             "topics": ["Health"],
         },
-        tokens["Nestor"],
+        tokens["nestor"],
     )
-    assert Nestor_created_post.status_code == 201
-    assert Nestor_created_post.json()["expires_at"] is not None
+    assert nestor_created_post.status_code == 201
+    assert nestor_created_post.json()["expires_at"] is not None
 
     # TC15: Health browsing returns the appropriate Health post
     health_posts = client.get(
-        "/posts?topic=Health", headers={"Authorization": f"Bearer {tokens['Nestor']}"}
+        "/posts?topic=Health", headers={"Authorization": f"Bearer {tokens['nestor']}"}
     )
     assert health_posts.status_code == 200
     assert health_posts.json()[0]["topics"][0] == "Health"
     assert health_posts.json()[0]["status"] == "Live"
-    assert health_posts.json()[0]["create_username"] == "Nestor"
+    assert health_posts.json()[0]["create_username"] == "nestor"
 
-    # TC16: Mary comments on Nestor’s live Health post
-    Mary_comment_to_Nestor_post = add_comment(
-        health_posts.json()[0]["id"], "Mary's new comment", tokens["Mary"]
+    # TC16: mary comments on nestor’s live Health post
+    mary_comment_to_nestor_post = add_comment(
+        health_posts.json()[0]["id"], "mary's new comment", tokens["mary"]
     )
-    assert Mary_comment_to_Nestor_post.status_code == 201
-    assert Mary_comment_to_Nestor_post.json()["post_id"] == health_posts.json()[0]["id"]
-    assert Mary_comment_to_Nestor_post.json()["create_username"] == "Mary"
+    assert mary_comment_to_nestor_post.status_code == 201
+    assert mary_comment_to_nestor_post.json()["post_id"] == health_posts.json()[0]["id"]
+    assert mary_comment_to_nestor_post.json()["create_username"] == "mary"
 
-    # TC17:	Mary’s attempted reaction after its expiry is rejected
+    # TC17:	mary’s attempted reaction after its expiry is rejected
     freezer.move_to(timedelta(minutes=POST_EXPIRE_MINUTES + 1))
-    Mary_login = client.post("/auth/login", json=Mary_userdata)
-    Mary_token = Mary_login.json()["access_token"]
-    Mary_react = react_post(health_posts.json()[0]["id"], "like", Mary_token)
-    assert Mary_react.status_code == 409
-    assert Mary_react.json()["detail"] == "Post is expired"
+    mary_login = client.post("/auth/login", json=mary_userdata)
+    mary_token = mary_login.json()["access_token"]
+    mary_react = react_post(health_posts.json()[0]["id"], "like", mary_token)
+    assert mary_react.status_code == 409
+    assert mary_react.json()["detail"] == "Post is expired"
 
     # TC18:	The expired Health post remains readable with its existing comment
-    expired_health_post = get_post(health_posts.json()[0]["id"], Mary_token)
+    expired_health_post = get_post(health_posts.json()[0]["id"], mary_token)
     assert expired_health_post.status_code == 200
     assert expired_health_post.json()["id"] == health_posts.json()[0]["id"]
     assert expired_health_post.json()["status"] == "Expired"
@@ -372,103 +372,102 @@ def test_TC14_TO_TC18(
 def test_TC19(client, tokens):
     expired_sport_posts = client.get(
         "/posts?topic=Sport&status=Expired",
-        headers={"Authorization": f"Bearer {tokens['Nestor']}"},
+        headers={"Authorization": f"Bearer {tokens['nestor']}"},
     )
     assert expired_sport_posts.status_code == 200
     assert expired_sport_posts.json() == []
 
 
-# TC20	Mary’s post is the most-active Tech post while the relevant Tech posts remain live
+# TC20	mary’s post is the most-active Tech post while the relevant Tech posts remain live
 def test_TC20(client, tokens, create_post, react_post, freezer):
-    Mary_create_post = create_post(
+    mary_create_post = create_post(
         {
-            "title": "Mary's best post",
-            "body": "Mary's best post content",
+            "title": "mary's best post",
+            "body": "mary's best post content",
             "topics": ["Tech"],
         },
-        tokens["Mary"],
+        tokens["mary"],
     )
-    assert Mary_create_post.status_code == 201
-    assert Mary_create_post.json()["expires_at"] is not None
+    assert mary_create_post.status_code == 201
+    assert mary_create_post.json()["expires_at"] is not None
 
-    Nick_react_to_Mary = react_post(
-        Mary_create_post.json()["id"], "like", tokens["Nick"]
+    nick_react_to_mary = react_post(
+        mary_create_post.json()["id"], "like", tokens["nick"]
     )
-    assert Nick_react_to_Mary.status_code == 200
-    assert Nick_react_to_Mary.json()["post_id"] == Mary_create_post.json()["id"]
-    assert Nick_react_to_Mary.json()["like"] == 1
-    assert Nick_react_to_Mary.json()["dislike"] == 0
+    assert nick_react_to_mary.status_code == 200
+    assert nick_react_to_mary.json()["post_id"] == mary_create_post.json()["id"]
+    assert nick_react_to_mary.json()["like"] == 1
+    assert nick_react_to_mary.json()["dislike"] == 0
 
-    Olga_react_to_Mary = react_post(
-        Mary_create_post.json()["id"], "like", tokens["Olga"]
+    olga_react_to_mary = react_post(
+        mary_create_post.json()["id"], "like", tokens["olga"]
     )
-    assert Olga_react_to_Mary.status_code == 200
-    assert Olga_react_to_Mary.json()["post_id"] == Mary_create_post.json()["id"]
-    assert Olga_react_to_Mary.json()["like"] == 2
-    assert Olga_react_to_Mary.json()["dislike"] == 0
+    assert olga_react_to_mary.status_code == 200
+    assert olga_react_to_mary.json()["post_id"] == mary_create_post.json()["id"]
+    assert olga_react_to_mary.json()["like"] == 2
+    assert olga_react_to_mary.json()["dislike"] == 0
 
-    Nestor_react_to_Mary = react_post(
-        Mary_create_post.json()["id"], "like", tokens["Nestor"]
+    nestor_react_to_mary = react_post(
+        mary_create_post.json()["id"], "like", tokens["nestor"]
     )
-    assert Nestor_react_to_Mary.status_code == 200
-    assert Nestor_react_to_Mary.json()["post_id"] == Mary_create_post.json()["id"]
-    assert Nestor_react_to_Mary.json()["like"] == 3
-    assert Nestor_react_to_Mary.json()["dislike"] == 0
+    assert nestor_react_to_mary.status_code == 200
+    assert nestor_react_to_mary.json()["post_id"] == mary_create_post.json()["id"]
+    assert nestor_react_to_mary.json()["like"] == 3
+    assert nestor_react_to_mary.json()["dislike"] == 0
 
     freezer.move_to(timedelta(minutes=20))
 
-    Nick_create_post = create_post(
+    nick_create_post = create_post(
         {
-            "title": "Nick's best post",
-            "body": "Nick's best post content",
+            "title": "nick's best post",
+            "body": "nick's best post content",
             "topics": ["Tech"],
         },
-        tokens["Nick"],
+        tokens["nick"],
     )
 
-    Nestor_react_to_Nick = react_post(
-        Nick_create_post.json()["id"], "like", tokens["Nestor"]
+    nestor_react_to_nick = react_post(
+        nick_create_post.json()["id"], "like", tokens["nestor"]
     )
-    assert Nestor_react_to_Nick.status_code == 200
-    assert Nestor_react_to_Nick.json()["post_id"] == Nick_create_post.json()["id"]
-    assert Nestor_react_to_Nick.json()["like"] == 1
-    assert Nestor_react_to_Nick.json()["dislike"] == 0
+    assert nestor_react_to_nick.status_code == 200
+    assert nestor_react_to_nick.json()["post_id"] == nick_create_post.json()["id"]
+    assert nestor_react_to_nick.json()["like"] == 1
+    assert nestor_react_to_nick.json()["dislike"] == 0
 
-    Nestor_create_post = create_post(
+    nestor_create_post = create_post(
         {
-            "title": "Nestor's best post",
-            "body": "Nestor's best post content",
+            "title": "nestor's best post",
+            "body": "nestor's best post content",
             "topics": ["Tech"],
         },
-        tokens["Nestor"],
+        tokens["nestor"],
     )
 
-    Nick_react_to_Nestor = react_post(
-        Nestor_create_post.json()["id"], "like", tokens["Nick"]
+    nick_react_to_nestor = react_post(
+        nestor_create_post.json()["id"], "like", tokens["nick"]
     )
-    assert Nick_react_to_Nestor.status_code == 200
-    assert Nick_react_to_Nestor.json()["post_id"] == Nestor_create_post.json()["id"]
-    assert Nick_react_to_Nestor.json()["like"] == 1
-    assert Nick_react_to_Nestor.json()["dislike"] == 0
+    assert nick_react_to_nestor.status_code == 200
+    assert nick_react_to_nestor.json()["post_id"] == nestor_create_post.json()["id"]
+    assert nick_react_to_nestor.json()["like"] == 1
+    assert nick_react_to_nestor.json()["dislike"] == 0
 
-    most_active_is_Mary = client.get(
+    most_active_is_mary = client.get(
         "/topics/Tech/most-active",
-        headers={"Authorization": f"Bearer {tokens['Mary']}"},
+        headers={"Authorization": f"Bearer {tokens['mary']}"},
     )
-    assert most_active_is_Mary.status_code == 200
-    print(most_active_is_Mary.json())
-    assert most_active_is_Mary.json()["id"] == Mary_create_post.json()["id"]
-    assert most_active_is_Mary.json()["like"] == 3
-    assert most_active_is_Mary.json()["status"] == "Live"
+    assert most_active_is_mary.status_code == 200
+    assert most_active_is_mary.json()["id"] == mary_create_post.json()["id"]
+    assert most_active_is_mary.json()["like"] == 3
+    assert most_active_is_mary.json()["status"] == "Live"
 
 
 def test_duplicate_registration(client):
-    registered = client.post("/auth/register", json=Olga_userdata)
+    registered = client.post("/auth/register", json=olga_userdata)
     assert registered.status_code == 201
     assert set(registered.json()) == {"id", "username", "email"}
     new_user = {
         "username": "new student",
-        "email": Olga_userdata["email"],
+        "email": olga_userdata["email"],
         "password": "secret456",
     }
     new_registered = client.post("/auth/register", json=new_user)
@@ -477,28 +476,28 @@ def test_duplicate_registration(client):
 
 
 def test_wrong_password(client):
-    registered = client.post("/auth/register", json=Olga_userdata)
+    registered = client.post("/auth/register", json=olga_userdata)
     assert registered.status_code == 201
     assert set(registered.json()) == {"id", "username", "email"}
-    wrong_password_user = {"email": Olga_userdata["email"], "password": "secret456"}
+    wrong_password_user = {"email": olga_userdata["email"], "password": "secret456"}
     login = client.post("/auth/login", json=wrong_password_user)
     assert login.status_code == 401
     assert login.json() == {"detail": "Invalid email or password"}
 
 
 def test_token_expiry(client, freezer):
-    registered = client.post("/auth/register", json=Olga_userdata)
+    registered = client.post("/auth/register", json=olga_userdata)
     assert registered.status_code == 201
     assert set(registered.json()) == {"id", "username", "email"}
-    Olga_login = client.post("/auth/login", json=Olga_userdata)
-    Olga_token = Olga_login.json()["access_token"]
+    olga_login = client.post("/auth/login", json=olga_userdata)
+    olga_token = olga_login.json()["access_token"]
     posts_before_expire = client.get(
-        "/posts", headers={"Authorization": f"Bearer {Olga_token}"}
+        "/posts", headers={"Authorization": f"Bearer {olga_token}"}
     )
     assert posts_before_expire.status_code == 200
     freezer.move_to(timedelta(minutes=POST_EXPIRE_MINUTES + 1))
     posts_after_expire = client.get(
-        "/posts", headers={"Authorization": f"Bearer {Olga_token}"}
+        "/posts", headers={"Authorization": f"Bearer {olga_token}"}
     )
     assert posts_after_expire.status_code == 401
 
@@ -506,76 +505,76 @@ def test_token_expiry(client, freezer):
 def test_invalid_input(create_post, tokens):
     created_post = create_post(
         {
-            "title": "Olga's 1st post",
-            "body": "Olga's 1st post content",
+            "title": "olga's 1st post",
+            "body": "olga's 1st post content",
             "topics": ["Teach"],
         },
-        tokens["Olga"],
+        tokens["olga"],
     )
     assert created_post.status_code == 422
     created_post = create_post(
         {
             "title": "",
-            "body": "Olga's 1st post content",
+            "body": "olga's 1st post content",
             "topics": ["Tech"],
         },
-        tokens["Olga"],
+        tokens["olga"],
     )
     assert created_post.status_code == 422
 
 
 def test_retrieve_non_exist_post(client, tokens):
-    post = client.get("/posts/1", headers={"Authorization": f"Bearer {tokens['Olga']}"})
+    post = client.get("/posts/1", headers={"Authorization": f"Bearer {tokens['olga']}"})
     assert post.status_code == 404
 
 
 def test_repeated_and_switched_reaction(tokens, create_post, react_post):
     created_post = create_post(
         {
-            "title": "Olga's 1st post",
-            "body": "Olga's 1st post content",
+            "title": "olga's 1st post",
+            "body": "olga's 1st post content",
             "topics": ["Tech"],
         },
-        tokens["Olga"],
+        tokens["olga"],
     )
 
-    Nick_react = react_post(created_post.json()["id"], "like", tokens["Nick"])
-    assert Nick_react.status_code == 200
-    assert Nick_react.json()["like"] == 1
-    Nick_react = react_post(created_post.json()["id"], "like", tokens["Nick"])
-    assert Nick_react.status_code == 200
-    assert Nick_react.json()["like"] == 1
-    Nick_react = react_post(created_post.json()["id"], "like", tokens["Nick"])
-    assert Nick_react.status_code == 200
-    assert Nick_react.json()["like"] == 1
-    Nick_react = react_post(created_post.json()["id"], "dislike", tokens["Nick"])
-    assert Nick_react.status_code == 200
-    assert Nick_react.json()["like"] == 0
-    assert Nick_react.json()["dislike"] == 1
+    nick_react = react_post(created_post.json()["id"], "like", tokens["nick"])
+    assert nick_react.status_code == 200
+    assert nick_react.json()["like"] == 1
+    nick_react = react_post(created_post.json()["id"], "like", tokens["nick"])
+    assert nick_react.status_code == 200
+    assert nick_react.json()["like"] == 1
+    nick_react = react_post(created_post.json()["id"], "like", tokens["nick"])
+    assert nick_react.status_code == 200
+    assert nick_react.json()["like"] == 1
+    nick_react = react_post(created_post.json()["id"], "dislike", tokens["nick"])
+    assert nick_react.status_code == 200
+    assert nick_react.json()["like"] == 0
+    assert nick_react.json()["dislike"] == 1
 
 
 def test_empty_comment(tokens, create_post, add_comment):
     created_post = create_post(
         {
-            "title": "Olga's 1st post",
-            "body": "Olga's 1st post content",
+            "title": "olga's 1st post",
+            "body": "olga's 1st post content",
             "topics": ["Tech"],
         },
-        tokens["Olga"],
+        tokens["olga"],
     )
 
-    Nick_comment = add_comment(created_post.json()["id"], "", tokens["Nick"])
-    assert Nick_comment.status_code == 422
+    nick_comment = add_comment(created_post.json()["id"], "", tokens["nick"])
+    assert nick_comment.status_code == 422
 
 
 def test_multiple_topic_post(client, tokens, create_post):
     created_post = create_post(
         {
-            "title": "Olga's 1st post",
-            "body": "Olga's 1st post content",
+            "title": "olga's 1st post",
+            "body": "olga's 1st post content",
             "topics": ["Tech", "Politics"],
         },
-        tokens["Olga"],
+        tokens["olga"],
     )
     assert created_post.status_code == 201
     assert len(created_post.json()["topics"]) == 2
@@ -583,12 +582,211 @@ def test_multiple_topic_post(client, tokens, create_post):
         assert topic == "Tech" or topic == "Politics"
 
     tech_post = client.get(
-        "/posts?topic=Tech", headers={"Authorization": f"Bearer {tokens['Olga']}"}
+        "/posts?topic=Tech", headers={"Authorization": f"Bearer {tokens['olga']}"}
     )
     assert tech_post.status_code == 200
     assert tech_post.json()[0]["id"] == created_post.json()["id"]
     politics_post = client.get(
-        "/posts?topic=Politics", headers={"Authorization": f"Bearer {tokens['Olga']}"}
+        "/posts?topic=Politics", headers={"Authorization": f"Bearer {tokens['olga']}"}
     )
     assert politics_post.status_code == 200
     assert politics_post.json()[0]["id"] == created_post.json()["id"]
+
+
+def test_ranking_ties(client, tokens, create_post, react_post):
+    olga_created_post_first = create_post(
+        {
+            "title": "olga's 1st post",
+            "body": "olga's 1st post content",
+            "topics": ["Tech"],
+        },
+        tokens["olga"],
+    )
+    assert olga_created_post_first.status_code == 201
+
+    mary_created_post_second = create_post(
+        {
+            "title": "mary's 2nd post",
+            "body": "mary's 2nd post content",
+            "topics": ["Tech"],
+        },
+        tokens["mary"],
+    )
+    assert mary_created_post_second.status_code == 201
+    assert (
+        mary_created_post_second.json()["created_at"]
+        > olga_created_post_first.json()["created_at"]
+    )
+
+    olga_like_mary = react_post(
+        mary_created_post_second.json()["id"], "like", tokens["olga"]
+    )
+    assert olga_like_mary.status_code == 200
+    assert olga_like_mary.json()["like"] == 1
+    assert olga_like_mary.json()["dislike"] == 0
+    mary_like_olga = react_post(
+        olga_created_post_first.json()["id"], "like", tokens["mary"]
+    )
+    assert mary_like_olga.status_code == 200
+    assert mary_like_olga.json()["like"] == 1
+    assert mary_like_olga.json()["dislike"] == 0
+
+    most_active_is_mary = client.get(
+        "/topics/Tech/most-active",
+        headers={"Authorization": f"Bearer {tokens['nick']}"},
+    )
+    assert most_active_is_mary.status_code == 200
+    assert most_active_is_mary.json()["id"] == mary_created_post_second.json()["id"]
+    assert most_active_is_mary.json()["like"] == 1
+    assert most_active_is_mary.json()["dislike"] == 0
+
+
+def test_ranking_timestamp_ties(client, tokens, create_post, react_post, freezer):
+    olga_created_post_first = create_post(
+        {
+            "title": "olga's 1st post",
+            "body": "olga's 1st post content",
+            "topics": ["Tech"],
+        },
+        tokens["olga"],
+    )
+    assert olga_created_post_first.status_code == 201
+
+    mary_created_post_second = create_post(
+        {
+            "title": "mary's 2nd post",
+            "body": "mary's 2nd post content",
+            "topics": ["Tech"],
+        },
+        tokens["mary"],
+    )
+    assert mary_created_post_second.status_code == 201
+    assert (
+        olga_created_post_first.json()["created_at"]
+        == mary_created_post_second.json()["created_at"]
+    )
+    assert olga_created_post_first.json()["id"] < mary_created_post_second.json()["id"]
+
+    olga_like_mary = react_post(
+        mary_created_post_second.json()["id"], "like", tokens["olga"]
+    )
+    assert olga_like_mary.status_code == 200
+    assert olga_like_mary.json()["like"] == 1
+    assert olga_like_mary.json()["dislike"] == 0
+    mary_like_olga = react_post(
+        olga_created_post_first.json()["id"], "like", tokens["mary"]
+    )
+    assert mary_like_olga.status_code == 200
+    assert mary_like_olga.json()["like"] == 1
+    assert mary_like_olga.json()["dislike"] == 0
+
+    most_active_is_olga = client.get(
+        "/topics/Tech/most-active",
+        headers={"Authorization": f"Bearer {tokens['nick']}"},
+    )
+    assert most_active_is_olga.status_code == 200
+    assert most_active_is_olga.json()["id"] == olga_created_post_first.json()["id"]
+    assert most_active_is_olga.json()["like"] == 1
+    assert most_active_is_olga.json()["dislike"] == 0
+
+
+def test_empty_ranking(client, tokens, create_post, freezer):
+    olga_created_post_first = create_post(
+        {
+            "title": "olga's 1st post",
+            "body": "olga's 1st post content",
+            "topics": ["Tech"],
+        },
+        tokens["olga"],
+    )
+    assert olga_created_post_first.status_code == 201
+
+    most_active_is_olga = client.get(
+        "/topics/Tech/most-active",
+        headers={"Authorization": f"Bearer {tokens['nick']}"},
+    )
+    assert most_active_is_olga.status_code == 200
+    assert most_active_is_olga.json()["id"] == olga_created_post_first.json()["id"]
+    assert most_active_is_olga.json()["like"] == 0
+    assert most_active_is_olga.json()["dislike"] == 0
+
+    freezer.move_to(timedelta(minutes=POST_EXPIRE_MINUTES + 1))
+
+    nick_login = client.post("/auth/login", json=nick_userdata)
+    nick_token = nick_login.json()["access_token"]
+
+    empty_most_active = client.get(
+        "/topics/Tech/most-active",
+        headers={"Authorization": f"Bearer {nick_token}"},
+    )
+    assert empty_most_active.status_code == 200
+    assert empty_most_active.json() == []
+
+
+def test_expiry_boundary(client, registered_users, create_post, get_post, freezer):
+    current_timestamp = "2026-12-14T14:00:00"
+    freezer.move_to(current_timestamp)
+
+    nick_login = client.post("/auth/login", json=nick_userdata)
+    nick_token = nick_login.json()["access_token"]
+
+    created_post = create_post(
+        {
+            "title": "nick's 1st post",
+            "body": "nick's 1st post content",
+            "topics": ["Tech"],
+        },
+        nick_token,
+    )
+    assert created_post.status_code == 201
+    assert created_post.json()["status"] == "Live"
+    assert created_post.json()["created_at"] == current_timestamp
+    assert created_post.json()["expires_at"] == "2026-12-14T14:30:00"
+
+    freezer.move_to("2026-12-14T14:29:59")
+    before_expiry = get_post(created_post.json()["id"], nick_token)
+    assert before_expiry.status_code == 200
+    assert before_expiry.json()["status"] == "Live"
+
+    nick_login = client.post("/auth/login", json=nick_userdata)
+    nick_token = nick_login.json()["access_token"]
+
+    freezer.move_to("2026-12-14T14:30:00")
+    on_expiry = get_post(created_post.json()["id"], nick_token)
+    assert on_expiry.status_code == 200
+    assert on_expiry.json()["status"] == "Expired"
+
+    freezer.move_to("2026-12-14T14:30:01")
+    after_expiry = get_post(created_post.json()["id"], nick_token)
+    assert after_expiry.status_code == 200
+    assert after_expiry.json()["status"] == "Expired"
+
+
+def test_data_persistency(create_client):
+    client, engine = create_client()
+    try:
+        with client:
+            olga_registered = client.post(
+                "/auth/register",
+                json=olga_userdata,
+            )
+            assert olga_registered.status_code == 201
+
+            olga_login = client.post("/auth/login", json=olga_userdata)
+            assert olga_login.status_code == 200
+    finally:
+        engine.dispose()
+
+    client, engine = create_client()
+    try:
+        with client:
+            olga_registered = client.post(
+                "/auth/register",
+                json=olga_userdata,
+            )
+            assert olga_registered.status_code == 409
+
+            olga_login = client.post("/auth/login", json=olga_userdata)
+            assert olga_login.status_code == 200
+    finally:
+        engine.dispose()
