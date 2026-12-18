@@ -1,4 +1,3 @@
-import os
 from datetime import UTC, datetime, timedelta
 
 import jwt
@@ -9,12 +8,10 @@ from pwdlib import PasswordHash
 from sqlalchemy.orm import Session
 
 import models
+from config import JWT_SECRET
 from database import get_db
 
-# Read the same secret on each restart; never commit its value.
-SECRET_KEY = os.environ["JWT_SECRET"]
-if len(SECRET_KEY) < 32:
-    raise RuntimeError("JWT_SECRET must contain at least 32 characters")
+SECRET_KEY = JWT_SECRET
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 30
 

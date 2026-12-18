@@ -1,11 +1,7 @@
-from pathlib import Path
-
 from sqlalchemy import create_engine
 from sqlalchemy.orm import declarative_base, sessionmaker
 
-# Store users in a local SQLite file called auth.db.
-DATABASE_PATH = Path(__file__).resolve().parent / "piazza_app.db"
-DATABASE_URL = f"sqlite:///{DATABASE_PATH}"
+from config import DATABASE_URL
 
 engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False})
 

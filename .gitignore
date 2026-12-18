@@ -4,4 +4,8 @@ __pycache__/
 *.pyc
 *.db
 .env
+.env.*
+!.env.example
 instructions/
+cloud-lab/
+.DS_Store
