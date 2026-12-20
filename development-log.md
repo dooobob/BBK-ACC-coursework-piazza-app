@@ -53,3 +53,16 @@
 ### AI Assistance
 
 - Figure out the solution for building a Docker image in different architecture between arm64 and amd64.
+
+## 5th. 20.12 20:50
+
+- Include k8s config files.(deployment.yaml, service.yaml, pvc.yaml)
+- Deploy docker image build into a GKE cluster.
+- Test deployment result and data persistency.
+- Update README.md
+
+### AI Assistance
+
+- Verifying gcloud, kubectl commands.
+- Learning Kubernetes securityContext settings for non-root container execution and SQLite volume permissions.
+- Inspect README.md by requirment.
